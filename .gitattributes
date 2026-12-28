@@ -1,0 +1,4 @@
+# Older subscriptions and notes use CRLF. Preserve the original line endings.
+*.m3u whitespace=trailing-space,space-before-tab,cr-at-eol
+*.json whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/*.md whitespace=trailing-space,space-before-tab,cr-at-eol

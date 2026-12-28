@@ -1035,35 +1035,6 @@
     ],
     "recommend": [
         {
-            "name": "imdb",
-            "request": {
-                "method": "GET",
-                "url": {
-                    "raw": "https://imdb-api.com/en/API/MostPopularMovies/k_1kz039kt"
-                }
-            },
-            "response": {
-                "result": "$.items",
-                "data": [
-                    {
-                        "key": "name",
-                        "value": "title"
-                    },
-                    {
-                        "key": "note",
-                        "value": "imDbRating"
-                    },
-                    {
-                        "key": "pic",
-                        "value": "image"
-                    }
-                ]
-            },
-            "expires": "86400"
-        }
-    ],
-    "recommend": [
-        {
             "name": "豆瓣推荐",
             "request": {
                 "method": "GET",

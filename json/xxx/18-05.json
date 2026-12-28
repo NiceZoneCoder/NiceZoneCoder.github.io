@@ -1,4 +1,4 @@
-﻿{
+{
     "spider": "https://NiceZoneCoder.github.io/json/xxx/wqcatyuanban.jar",
     "sites": [
         {"key":"csp_xpath_扛把子影院","name":"扛把子影院(xpf)","type":3,"api":"csp_XPathFilter","searchable":1,"quickSearch":1,"filterable":0,"ext":"https://breadmyth.github.io/tv/MeowXP/扛把子影院(xpf).json"},
@@ -447,7 +447,6 @@
     } 
 ],
 
-# 直播
     "lives": [
         { "group": "电影轮播", "channels": [ 
         { "name": "周星星","urls": [ "http://wabc.ml/huya.php?id=11342412" ] }, 

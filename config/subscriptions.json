@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Nice 精选",
+    "path": "iptv/nice.m3u",
+    "description": "合并去重的央视、卫视、地方台与风景直播。"
+  },
+  {
+    "name": "Nice 精选",
+    "path": "iptv/nice.txt",
+    "description": "与精选 M3U 同步，适合支持 TXT 的电视盒子。"
+  },
+  {
+    "name": "TVBox 综合线路",
+    "path": "tvbox.json",
+    "description": "整合点播和直播入口，适用于 TVBox 客户端。"
+  },
+  {
+    "name": "IPv6 高清直播",
+    "path": "live/m3u/iptv_ipv6.m3u",
+    "description": "央视、卫视与 NewTV 系列，需 IPv6 网络。"
+  },
+  {
+    "name": "基础频道",
+    "path": "live/txt/live_base.txt",
+    "description": "常用的央视、卫视、少儿和地方频道。"
+  },
+  {
+    "name": "单仓配置",
+    "path": "ck.json",
+    "description": "在 OK 影视等支持单仓的客户端中切换线路。"
+  },
+  {
+    "name": "经典直播",
+    "path": "iptv.m3u",
+    "description": "早期收藏的央视频道、卫视和地方影视台。"
+  },
+  {
+    "name": "IPv6 频道",
+    "path": "live/txt/live_ipv6.txt",
+    "description": "面向 IPv6 网络的央视与卫视多线路列表。"
+  },
+  {
+    "name": "多仓配置",
+    "path": "dc.json",
+    "description": "在影视仓等支持多仓的客户端中管理多个仓库。"
+  },
+  {
+    "name": "直播中国",
+    "path": "live/m3u/iptv_nice.m3u",
+    "description": "全国各地的风景慢直播，也收录了常用电视频道。"
+  },
+  {
+    "name": "综合直播",
+    "path": "live/txt/live_all.txt",
+    "description": "涵盖体育、纪录片、少儿和各省市地方台。"
+  },
+  {
+    "name": "地方与卫视",
+    "path": "live/m3u/live.m3u",
+    "description": "按地区与频道类型收录，部分频道有备用线路。"
+  }
+]

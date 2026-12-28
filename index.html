@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="NiceTV 电视订阅中心。浏览、搜索和收藏 IPTV 播放列表及 TVBox 配置，一键复制订阅地址。">
+  <title>NiceTV · 电视订阅中心</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56l-.01-2.15c-3.24.7-3.92-1.37-3.92-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.73 1.26 3.4.96.1-.75.4-1.26.73-1.55-2.58-.29-5.3-1.29-5.3-5.73 0-1.27.46-2.3 1.2-3.11-.12-.29-.52-1.47.12-3.06 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.24 2.77.12 3.06.75.81 1.2 1.84 1.2 3.11 0 4.45-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16l-.02 3.16c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.7 1.2 6.6-5.9-3.1-5.9 3.1 1.2-6.6-4.8-4.7 6.6-.9Z"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+    <symbol id="m3u" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="m8 2 4 4 4-4M10 11l4.5 2.6L10 16.2Z"/></symbol>
+    <symbol id="txt" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v7h7M8 12h8m-8 4h6"/></symbol>
+    <symbol id="json" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="41" height="41">Nice<span>TV</span></a>
+      <nav aria-label="主导航">
+        <a href="./" aria-current="page">订阅中心</a>
+        <button id="help">使用指南</button>
+        <a href="about/">关于 Nice</a>
+        <a class="github" href="https://github.com/NiceZoneCoder/NiceZoneCoder.github.io" aria-label="GitHub 仓库"><svg><use href="#github"/></svg>GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="heading">
+      <div class="intro">
+        <h1 id="heading">电视订阅<span>中心</span></h1>
+        <p>查找 IPTV 播放列表与 TVBox 配置，一键复制订阅地址。</p>
+        <label class="search">
+          <svg><use href="#search"/></svg>
+          <input id="search-box" type="search" placeholder="搜索名称、格式或关键词…" aria-label="搜索订阅" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+      </div>
+      <img class="landscape" src="assets/landscape.svg" width="560" height="310" alt="">
+    </section>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="筛选订阅">
+        <button data-filter="all" aria-pressed="true">全部 <span id="count"></span></button>
+        <button data-filter="m3u" aria-pressed="false">M3U</button>
+        <button data-filter="txt" aria-pressed="false">TXT</button>
+        <button data-filter="json" aria-pressed="false">TVBox</button>
+        <button data-filter="saved" aria-pressed="false"><svg><use href="#star"/></svg>收藏</button>
+      </div>
+      <div class="views" role="group" aria-label="排列方式">
+        <button data-view="grid" aria-label="卡片视图" title="卡片视图" aria-pressed="true"><svg><use href="#grid"/></svg></button>
+        <button data-view="list" aria-label="列表视图" title="列表视图" aria-pressed="false"><svg><use href="#list"/></svg></button>
+      </div>
+    </div>
+    <div class="sr" id="results" role="status"></div>
+    <section class="cards" aria-label="订阅列表"></section>
+    <div id="empty" hidden><p></p><button>查看全部订阅</button></div>
+    <noscript>请启用 JavaScript 查看全部订阅，或直接打开 <a href="iptv/nice.m3u">精选 M3U</a>、<a href="iptv/nice.txt">精选 TXT</a> 和 <a href="tvbox.json">TVBox 配置</a>。</noscript>
+  </main>
+  <footer class="wrap">NiceTV <span>·</span> 仅供个人学习与交流，请使用有权访问的资源。</footer>
+  <template id="card">
+    <article>
+      <div class="type"><svg><use/></svg></div>
+      <h2><button class="details"></button><span></span></h2>
+      <button class="save"><svg><use href="#star"/></svg></button>
+      <p></p>
+      <div class="address">
+        <code></code>
+        <button class="copy"><svg><use href="#copy"/></svg>复制地址</button>
+      </div>
+    </article>
+  </template>
+  <dialog id="guide" aria-labelledby="guide-heading">
+    <button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <h2 id="guide-heading">使用指南</h2>
+    <h3>1. 选择订阅格式</h3>
+    <p>M3U 适合 IPTV 播放器，TXT 适合支持分组文本的电视盒子。TVBox 的 JSON 配置分为综合线路、单仓和多仓，请按客户端支持的类型选择。</p>
+    <h3>2. 复制并导入</h3>
+    <p>点击「复制地址」，在播放器的「添加订阅」或「配置地址」里粘贴并保存。点击订阅名称可以查看完整地址。</p>
+    <h3>3. 更新与收藏</h3>
+    <p>在播放器里刷新订阅可获取新版列表。星标仅保存在当前浏览器。部分线路需要 IPv6 网络，实际可用性取决于地区和服务提供方。</p>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <h2 id="detail-title"></h2>
+    <p></p>
+    <textarea aria-label="完整订阅地址" rows="3" readonly></textarea>
+    <button class="copy"><svg><use href="#copy"/></svg>复制地址</button>
+    <p class="hint" role="status"></p>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

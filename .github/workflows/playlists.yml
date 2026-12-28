@@ -1,0 +1,89 @@
+name: 订阅检查与更新
+
+on:
+  schedule:
+    - cron: '23 19 * * *' # 北京时间次日 03:23
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playlists-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.build.outputs.changed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: node --check assets/app.js
+      - run: python -m unittest discover -s tests -v
+
+      - name: 备份当前订阅与源文件
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: backup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            iptv/nice.m3u
+            iptv/nice.txt
+            live/m3u/iptv_nice.m3u
+            live/m3u/live.m3u
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: 生成、校验并检查差异
+        id: build
+        run: |
+          python scripts/playlist.py
+          python scripts/playlist.py --check
+          if [[ -n "$(git status --porcelain -- iptv/nice.m3u iptv/nice.txt)" ]]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: 保存通过校验的新订阅
+        if: steps.build.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: playlists
+          path: |
+            iptv/nice.m3u
+            iptv/nice.txt
+          retention-days: 1
+          if-no-files-found: error
+
+  update:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: playlists
+          path: iptv
+      - name: 仅提交生成的两个文件
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- iptv/nice.m3u iptv/nice.txt
+          if ! git diff --cached --quiet; then
+            git commit -m '更新 Nice 精选订阅'
+            git push origin HEAD:main
+          fi

@@ -2,11 +2,9 @@
 "spider":"https://files.zohopublic.com.cn/public/workdrive-public/download/uyv0t678c488189af47bb91dc108484d17431;md5;be6121b5c37471b191114027123912d2",
 "wallpaper":"https://bing.img.run/rand.php",
 
-//https://shizhongnice.github.io/iptv
 
 "sites":[
 
-// {"key":"csp_LocalFile","name":"💻本地视频","type":3,"api":"csp_LocalFile","searchable":0,"quickSearch":0,"filterable":0,"type_flag":0},
 
 {"key":"JAV名优","name":"🥇JAV名优","type":0,"api":"http://mygzycj.com/api.php?ac=list","searchable":1,"quickSearch":1,"filterable":0},
 {"key":"博天堂","name":"🥇博天堂","type":0,"api":"http://bttcj.com/inc/sapi.php","searchable":1,"quickSearch":1,"filterable":0},
@@ -88,12 +86,10 @@
 ],
 "lives":[
 
-    // https://shizhongnice.github.io/live/txt/xxx
     {"name": "AK47","type": 0,"url": "https://shizhongnice.github.io/live/txt/xxx/AK47.txt"},
     {"name": "LEPk","type": 0,"url": "https://shizhongnice.github.io/live/txt/xxx/LEPk.txt"},
     {"name": "1108zh","type": 0,"url": "https://shizhongnice.github.io/live/txt/xxx/1108zh.txt"},
     
-    // https://shizhongnice.github.io/live/m3u/xxx
     {"name": "xxx_1","type": 0,"url": "https://shizhongnice.github.io/live/m3u/xxx/xxx_1.m3u"},
     {"name": "xxx_2","type": 0,"url": "https://shizhongnice.github.io/live/m3u/xxx/xxx_2.m3u"},
     {"name": "xxx_3","type": 0,"url": "https://shizhongnice.github.io/live/m3u/xxx/xxx_3.m3u"},

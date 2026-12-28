@@ -66,7 +66,7 @@ https://pullsstv90080111.ssws.tv/live/SSTV20220729.m3u8
 
 #EXTINF:-1,中国气象
 http://hls.weathertv.cn/tslslive/qCFIfHB/hls/live_sd.m3u8
- #EXTINF:-1,南京影视
+#EXTINF:-1,南京影视
 http://live.nbs.cn/channels/njtv/xxpd/m3u8:500k/live.m3u8
 #EXTINF:-1,南宁影视
 http://hls.nntv.cn/nnlive/NNTV_VOD_A.m3u8

@@ -1,7 +1,6 @@
 {
     "storeHouse": [
         {"sourceName": "Nice多仓", "sourceUrl": "https://NiceZoneCoder.github.io/ck.json"},
-        {"sourceName": "🍵金鹰多仓", "sourceUrl": "https://NiceZoneCoder.github.io/ck_jinying.json"},
         {
             "sourceName": "🍱挺好分享多仓",
             "sourceUrl": "http://ztha.top/TVBox/GYCK.json"
