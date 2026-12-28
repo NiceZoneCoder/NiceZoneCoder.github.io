@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工具箱 · NiceZone</title>
+  <link rel="icon" href="/assets/zone.svg">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="tools.css">
+  <script type="module" src="tools.mjs"></script>
+</head>
+<body>
+  <header class="zone-header"></header>
+  <main class="zone-wrap">
+    <div class="page-title">
+      <div><h1>工具箱</h1><p>所有内容都在当前浏览器处理，文件不会上传。</p></div>
+      <img src="/assets/toolbox.svg" width="135" height="123" alt="">
+    </div>
+    <div class="modes" role="group" aria-label="选择工具">
+      <button id="playlist" aria-pressed="true">播放列表</button>
+      <button id="json" aria-pressed="false">JSON 格式化</button>
+    </div>
+    <div class="workbench">
+      <section>
+        <div class="bar">
+          <label for="input">输入</label>
+          <button id="sample">填入示例</button>
+          <button id="import">选择文件</button>
+          <input type="file" id="file" hidden>
+        </div>
+        <textarea id="input" placeholder="粘贴 M3U 或分组 TXT，或选择本地文件…" spellcheck="false"></textarea>
+        <div class="bar">
+          <select id="operation" aria-label="选择操作">
+            <option value="txt">M3U → TXT</option>
+            <option value="m3u">TXT → M3U</option>
+            <option value="same">原格式去重</option>
+          </select>
+          <select id="json-action" aria-label="选择 JSON 操作" hidden>
+            <option value="pretty">格式化</option>
+            <option value="compact">压缩</option>
+          </select>
+          <button class="primary" id="run">开始处理</button>
+        </div>
+      </section>
+      <section>
+        <div class="bar">
+          <label for="output">输出</label>
+          <button id="copy" disabled>复制</button>
+          <button id="save" disabled>下载</button>
+        </div>
+        <textarea id="output" placeholder="处理结果将显示在这里" readonly spellcheck="false"></textarea>
+        <div class="bar"><p id="message" role="status">等待输入</p></div>
+      </section>
+    </div>
+    <p id="tip">转换时按分组、频道名和播放地址去重，同名备用线路会保留。TXT 仅包含分组、名称与地址，转换后不含台标和播放器设置。</p>
+  </main>
+  <footer class="zone-footer"></footer>
+</body>
+</html>

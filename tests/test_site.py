@@ -71,13 +71,16 @@ class SiteTest(unittest.TestCase):
             self.assertFalse(any("?" in c.url for c in channels))
 
     def test_static_site_references(self):
-        for path in (ROOT / "index.html", ROOT / "about/index.html"):
+        for path in [ROOT / "index.html", *ROOT.glob("*/*.html")]:
             for url in re.findall(r'(?:src|href)="([^"]+)"', path.read_text()):
                 if url.startswith(("https://", "#")):
                     continue
-                target = path.parent / url
+                local, _, anchor = url.partition("#")
+                target = ROOT / local[1:] if local.startswith("/") else path.parent / local
                 if target.is_dir():
                     target /= "index.html"
                 self.assertTrue(target.is_file(), url)
+                if anchor:
+                    self.assertIn(f'id="{anchor}"', target.read_text(), url)
         for url in LOCAL.findall((ROOT / "docs/resources.md").read_text()):
             self.assertTrue((ROOT / unquote(url)).exists(), url)

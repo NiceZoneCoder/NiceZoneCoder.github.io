@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人博客 · NiceZone</title>
+  <link rel="icon" href="/assets/zone.svg">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+  <header class="zone-header"></header>
+  <main class="zone-wrap prose">
+    <div class="page-title">
+      <div><h1>个人博客</h1><p>写代码时的发现，和走出家门的见闻。</p></div>
+      <img src="/assets/journal.svg" width="135" height="123" alt="">
+    </div>
+    <details id="portal">
+      <summary>
+        <span class="tag television">建站</span><time>2026-12-28</time>
+        <strong>从一个电视订阅页到 NiceZone 个人门户</strong>
+      </summary>
+      <p>最早的首页是一份 Markdown 笔记，既写了我的旅行计划，也放了电视盒子的订阅地址。想找一条链接，常常要滚动好几屏。后来把常用地址做成了可搜索的卡片，点击就能复制，首页也就成了 NiceTV 的入口。</p>
+      <h2>让首页负责指路</h2>
+      <p>这次把电视订阅、工具箱和博客分到了三个目录。每个目录都有自己的 <code>index.html</code>，所以直接在地址栏输入 <code>/tv/</code> 就能进入 NiceTV。在手机上把这个地址加入主屏幕，也可以直接打开订阅中心。</p>
+      <h2>哪些地址需要保持原样？</h2>
+      <p>播放器记住的是订阅文件的完整路径。比如 <code>/tvbox.json</code>，一旦跟着网页搬到新目录，之前导入的配置就会失效。所以我只搬了展示页面，文件留在原处。浏览器的收藏也沿用了原来的存储键，在同一个设备和浏览器里仍然可以找到。</p>
+      <p>如果你也在整理自己的静态站点，可以先列出别人已经保存的地址，再安排页面目录。这一步省去了逐台改配置的麻烦。</p>
+      <a href="/tv/">进入 NiceTV →</a>
+    </details>
+    <details id="playlist">
+      <summary>
+        <span class="tag toolbox">编程</span><time>2026-12-28</time>
+        <strong>整理 IPTV 播放列表，怎样保留备用线路？</strong>
+      </summary>
+      <p>把两份播放列表合在一起时，最容易出错的地方是去重。假设同一频道有两条线路，第一条今天比较快，第二条在另一个网络里更稳定。只看名字去重，就会丢掉一次切换机会。</p>
+      <h2>先把每个频道读完整</h2>
+      <p>M3U 的频道说明和播放地址通常各占一行，中间还可能有播放器选项。逐行去重会拆散它们。NiceTV 的脚本会先读完一条记录，再比较频道名、完整地址和附加指令。同名不同地址都会留下，重复记录则沿用首次出现的分组。</p>
+      <h2>用一小段数据试试看</h2>
+      <pre>风景,#genre#
+山间日出,https://example.org/a.m3u8
+山间日出,https://example.org/b.m3u8
+山间日出,https://example.org/a.m3u8</pre>
+      <p>把这段示例粘贴到工具箱，选择“原格式去重”。结果会保留两条地址。这里用的是示例域名，只用于演示文本处理。</p>
+      <p>第一次整理时，两份列表一共有 417 条记录。合并 77 条重复记录，再跳过 10 条带查询参数的地址，最终得到 330 条线路。这个数字描述的是整理结果。某条线路能不能播放，还得看网络和服务本身。</p>
+      <a href="/tools/">试试播放列表工具 →</a>
+    </details>
+    <details id="adventure">
+      <summary>
+        <span class="tag journal">生活</span><time>2026-03-18</time>
+        <strong>山顶、海底和丛林，我的探险日志</strong>
+      </summary>
+      <p>从旧主页搬来的三条记录，每一条都很短。</p>
+      <ul>
+        <li>爬上一座高山，欣赏绝美的日出。</li>
+        <li>潜入深海，与五彩斑斓的珊瑚共舞。</li>
+        <li>穿越丛林，发现未知的动植物物种。</li>
+      </ul>
+      <p>下次出发，我还想去更高的山、更深的海。还有一个更长的计划，环游世界，了解各地的文化和风土人情。</p>
+      <a href="/about/">更多关于我的故事 →</a>
+    </details>
+  </main>
+  <footer class="zone-footer"></footer>
+  <script>
+    function openArticle() {
+      const article = document.getElementById(location.hash.slice(1));
+      if (article?.tagName === "DETAILS") {
+        article.open = true;
+        article.scrollIntoView({block: "start", behavior: "instant"});
+      }
+    }
+    window.addEventListener("hashchange", openArticle);
+    openArticle();
+  </script>
+</body>
+</html>

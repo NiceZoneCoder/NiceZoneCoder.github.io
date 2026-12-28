@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订阅状态 · NiceTV</title>
+  <link rel="icon" href="mark.svg">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="nav.js" defer></script>
+  <script src="status.js" defer></script>
+</head>
+<body>
+  <header class="top"></header>
+  <main class="wrap station-page">
+    <h1>订阅状态</h1>
+    <p class="intro-note">检查当前站点的订阅文件能否读取，记录从发出请求到收到响应头的时间。结果受你的网络影响，不能代表每条直播源的可播放性。</p>
+    <button id="check" class="copy">重新检测</button>
+    <a class="history" href="https://github.com/NiceZoneCoder/NiceZoneCoder.github.io/actions/workflows/playlists.yml">自动更新记录 ↗</a>
+    <p id="summary" role="status"></p>
+    <div class="readings">
+      <table>
+        <thead><tr><th>订阅</th><th>格式</th><th>状态</th><th>响应时间</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+  <footer class="wrap">NiceTV · 所有测量均在当前浏览器完成</footer>
+</body>
+</html>

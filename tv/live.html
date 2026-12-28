@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>直播频道 · NiceTV</title>
+  <link rel="icon" href="mark.svg">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="nav.js" defer></script>
+  <script src="live.js" defer></script>
+</head>
+<body>
+  <header class="top"></header>
+  <main class="wrap station-page">
+    <h1>直播频道</h1>
+    <p class="intro-note">浏览 Nice 精选，点击频道选择线路。网页预览需要支持跨域播放的 HTTPS 直播源。</p>
+    <div class="channel-filters">
+      <input type="search" id="query" placeholder="搜索频道名或分组" aria-label="搜索直播频道">
+      <select id="group" aria-label="选择频道分组"><option value="">全部分组</option></select>
+      <label><input type="checkbox" id="secure"> 仅 HTTPS</label>
+    </div>
+    <p id="summary" role="status">读取频道中…</p>
+    <div id="channels"></div>
+  </main>
+  <dialog id="watch" aria-labelledby="channel-title">
+    <button class="close" aria-label="关闭">✕</button>
+    <h2 id="channel-title"></h2>
+    <select aria-label="选择线路" id="line"></select>
+    <video controls playsinline hidden></video>
+    <p id="note" role="status"></p>
+    <input aria-label="播放地址" id="url" readonly>
+    <button class="copy" id="play">预览直播</button>
+    <button class="copy" id="copy">复制播放地址</button>
+  </dialog>
+  <footer class="wrap">NiceTV · 请仅预览有权访问的频道。播放时将连接第三方服务。</footer>
+</body>
+</html>

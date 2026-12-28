@@ -45,6 +45,12 @@ function showDetail(item) {
   $("#detail-title").textContent = item.name + " · " + item.format;
   $("#detail p").textContent = item.description;
   address.value = item.url;
+  $("#download").href = "../" + item.path;
+  $("#download").download = item.path.split("/").pop();
+  const qr = qrcode(0, "M");
+  qr.addData(item.url);
+  qr.make();
+  $("#qr").innerHTML = qr.createSvgTag({cellSize: 4, scalable: true});
   $("#detail .copy").onclick = () => copyAddress(item);
   hint.textContent = "";
   if (!detail.open) detail.showModal();
@@ -77,6 +83,9 @@ function makeCard(item) {
   const title = card.querySelector(".details");
   title.textContent = item.name;
   title.onclick = () => showDetail(item);
+  const code = card.querySelector(".qr-button");
+  code.setAttribute("aria-label", item.name + " " + item.format + " 二维码与下载");
+  code.onclick = title.onclick;
   card.querySelector("h2 span").textContent = item.format;
   card.querySelector("p").textContent = item.description;
   card.querySelector("code").textContent = item.path;
@@ -123,7 +132,7 @@ function setView(view) {
 }
 
 async function init() {
-  const response = await fetch("config/subscriptions.json");
+  const response = await fetch("../config/subscriptions.json");
   if (!response.ok) throw new Error("Failed to load subscriptions");
   const data = await response.json();
   subscriptions = data.map(item => {

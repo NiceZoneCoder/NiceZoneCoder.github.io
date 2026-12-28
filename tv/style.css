@@ -171,3 +171,80 @@ dialog textarea { font: 14px/1.6 monospace; resize: none; width: 100%; padding: 
 .profile h3 { margin-top: 20px; font-size: 18px }
 .profile a, .back { color: #ae390e; font-weight: 600 }
 .profile a:hover, .back:hover { text-decoration: underline }
+
+/* Navigation shared with the channel browser and subscription checks */
+.top .wrap { gap: 20px }
+.tv-links { display: flex; align-items: center; gap: 20px; font-weight: 600 }
+.tv-links a { color: var(--muted); font-size: 14px }
+.tv-links a:hover { color: var(--accent) }
+.tv-links button { width: 32px; height: 36px }
+.tv-links button svg { width: 23px; height: 23px }
+.qr-button { padding: 6px; margin-left: auto; color: var(--muted); border-radius: 7px }
+.qr-button:hover { color: var(--accent); background: var(--paper) }
+#qr { background: white; width: 180px; max-width: 100%; margin: 12px auto 0; border-radius: 10px }
+#qr svg { display: block; width: 100%; height: auto; fill: black; stroke: none }
+#download { margin-left: 8px }
+@media (max-width: 860px) {
+  .top .wrap { flex-wrap: wrap; gap: 0; height: auto; padding-top: 13px }
+  .top .brand { order: 1 }
+  .top .tv-links { order: 2; gap: 9px }
+  .top nav { order: 3; width: 100%; display: flex; justify-content: space-around; padding: 16px 0; gap: 6px }
+  .top nav [aria-current] { display: block }
+}
+@media (max-width: 400px) {
+  .as-list .qr-button { display: none }
+}
+:root[data-theme=dark] {
+  --paper: #12221f; --ink: #f6f2e5; --muted: #b4c8c0; --line: #364b44;
+  --accent: #ff935b; --subtle: #4d3024; color-scheme: dark;
+}
+[data-theme=dark] :is(article, .search, .filters button, dialog, kbd, .views [aria-pressed=true]) {
+  background: #1b302b; color: var(--ink); border-color: var(--line);
+}
+[data-theme=dark] :is(.views, textarea) { background: var(--paper) }
+[data-theme=dark] :is(.address code, .views button) { color: var(--muted) }
+[data-theme=dark] input::placeholder { color: var(--muted) }
+[data-theme=dark] .filters [aria-pressed=true] { background: var(--ink); color: var(--paper) }
+[data-theme=dark] :is(.copy, #empty button, nav [aria-current]) { color: #ffad81 }
+[data-theme=dark] .copy:hover { color: white }
+[data-theme=dark] .address { border-color: var(--line) }
+[data-theme=dark] #toast { color: var(--paper) }
+.station-page { padding-top: 44px }
+.station-page h1 { font-size: clamp(30px, 4vw, 42px) }
+.intro-note { color: var(--muted); margin: 14px 0 26px; max-width: 760px }
+.channel-filters { display: flex; align-items: center; gap: 12px; max-width: 730px; flex-wrap: wrap }
+.channel-filters input[type=search], select, #url { background: var(--paper); padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); font: inherit }
+.channel-filters input[type=search]:focus, #url:focus { border-color: var(--accent) }
+.channel-filters label { cursor: pointer }
+#summary { margin: 26px 0 15px; color: var(--muted); font-size: 15px }
+#channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 14px }
+#channels button { flex-direction: column; padding: 15px 18px; align-items: start; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 14px; gap: 5px; overflow-wrap: anywhere }
+#channels button:hover { border-color: var(--accent); color: var(--accent) }
+#channels small { color: var(--muted) }
+#watch { width: min(640px, 92%) }
+#watch .close { font-size: 18px }
+#watch select, #url { width: 100%; margin: 15px 0 }
+#watch video { width: 100%; aspect-ratio: 16/9; background: black; border-radius: 12px }
+#watch button:disabled, #check:disabled { opacity: .55; cursor: wait }
+#url { font-size: 14px }
+.history { margin-left: 20px; font-size: 14px; color: var(--muted); text-decoration: underline }
+.readings { background: white; border: 1px solid var(--line); border-radius: 18px; overflow: hidden }
+table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums }
+th, td { padding: 14px 18px; border-bottom: 1px solid var(--line) }
+tr:last-child td { border: none }
+th { background: var(--paper) }
+.healthy { color: #177155 }
+.unavailable { color: #bf3909 }
+[data-theme=dark] #channels button, [data-theme=dark] .readings { background: #1b302b }
+[data-theme=dark] .healthy { color: #8edec9 }
+[data-theme=dark] .unavailable { color: #ff9966 }
+@media (max-width: 700px) {
+  .station-page { padding-top: 28px }
+  .channel-filters input[type=search] { flex-basis: 100% }
+  #channels { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px }
+  #channels button { padding: 12px; font-size: 14px }
+  th, td { padding: 12px 6px; font-size: 12px }
+  .intro-note, #summary { font-size: 14px }
+}
+
+[hidden] { display: none !important }

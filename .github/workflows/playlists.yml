@@ -30,7 +30,10 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: node --check assets/app.js
+      - name: 检查门户脚本和格式转换工具
+        run: |
+          for file in assets/*.js tv/*.js tools/*.mjs; do node --check "$file"; done
+          node --test tests/tools.test.mjs
       - run: python -m unittest discover -s tests -v
 
       - name: 备份当前订阅与源文件

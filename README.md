@@ -1,22 +1,31 @@
-# NiceTV
+# NiceZone
 
-[订阅中心](https://nicezonecoder.github.io/) · [关于 Nice](about/index.html) · [历史资源收藏](docs/resources.md) · [第三方资料](docs/third-party.md)
+[个人门户](https://nicezonecoder.github.io/) · [NiceTV](https://nicezonecoder.github.io/tv/) · [工具箱](https://nicezonecoder.github.io/tools/) · [博客](https://nicezonecoder.github.io/blog/) · [关于我](https://nicezonecoder.github.io/about/)
 
-首页提供 IPTV 播放列表和 TVBox 配置。按 `/` 搜索，按格式筛选，点击星标收藏，点击名称查看完整地址。收藏和卡片布局保存在当前浏览器。只使用有权访问的资源。
+NiceZone 是一个 GitHub Pages 静态站点。门户提供项目入口和最近更新，深色模式跟随浏览器中保存的选择。博客支持通过文章锚点分享。工具箱可导入、转换、去重和下载播放列表，也可格式化或压缩 JSON，输入内容只在本地处理。
+
+## NiceTV
+
+- 在订阅中心按 `/` 搜索，按格式筛选。点击星标收藏，点击名称查看完整地址、二维码和下载入口。收藏沿用原有浏览器存储。
+- [直播频道](https://nicezonecoder.github.io/tv/live.html) 按分组、名称和协议筛选精选列表。选中频道可切换线路、复制播放地址。点击预览才会请求第三方媒体。只使用有权访问的资源。网页预览限 HTTPS 线路，实际播放取决于服务、地区、跨域策略及浏览器支持。
+- [订阅状态](https://nicezonecoder.github.io/tv/status.html) 在当前浏览器检查本站文件格式和响应时间，另有自动更新记录入口。检查不请求第三方直播流。
+- 二维码使用 qrcode-generator 2.0.4（MIT）。需要浏览器扩展 HLS 支持时，按需加载 hls.js 1.7.5 的 light 版本（Apache-2.0）。两者及许可文件随站点保存在 `tv/vendor/`。
 
 ## 目录
 
 | 位置 | 内容 |
 | --- | --- |
 | `index.html`、`assets/`、`about/` | 首页、样式、交互、插图和个人主页 |
-| `config/subscriptions.json` | 首页目录，每项填写名称、仓库相对路径和简介 |
+| `blog/`、`tools/` | 博客内容和浏览器端工具 |
+| `tv/` | NiceTV 独立页面、脚本、插图与本地依赖 |
+| `config/subscriptions.json` | NiceTV 订阅目录，每项填写名称、仓库相对路径和简介 |
 | `live/m3u/`、`live/txt/` | 原始播放列表，第三方资料源单独放在各自的 `3rd/` |
 | `iptv/nice.m3u`、`iptv/nice.txt` | 由同一份频道记录生成的两种订阅格式 |
 | `scripts/playlist.py`、`tests/` | 整理脚本、数据检查和浏览器测试 |
 | `.github/workflows/playlists.yml` | 定时生成、备份与提交 |
 | `docs/` | 旧首页的资源收藏与第三方说明 |
 
-根目录的 `iptv.m3u`、`tvbox.json`、`ck.json`、`dc.json` 和其他历史 JSON 继续使用原地址。`json/` 中的历史配置和配套文件也保留原路径。首页只列出目录里明确选定的文件。
+根目录的 `iptv.m3u`、`tvbox.json`、`ck.json`、`dc.json` 和其他历史 JSON 继续使用原地址。`json/` 中的历史配置和配套文件也保留原路径。NiceTV 只列出目录里明确选定的文件。
 
 ## 本地运行
 
@@ -36,13 +45,13 @@ python -m unittest discover -s tests -v
 python scripts/playlist.py --check
 ```
 
-`--check` 对比重新计算的结果与已保存的两份订阅，不写文件。可选的 `python3 tests/browser_smoke.py` 需要 Playwright 和 Chromium，会临时启动本地服务，验证搜索、收藏、复制和移动布局。
+`--check` 对比重新计算的结果与已保存的两份订阅，不写文件。使用 Node.js 22 或更高版本运行 `node --test tests/tools.test.mjs`，验证 JSON 与播放列表转换。可选的 `python3 tests/browser_smoke.py` 需要 Playwright 和 Chromium，会临时启动本地服务，验证搜索、收藏、复制和移动布局。
 
 ## 维护精选订阅
 
 1. 按需更新 `live/m3u/iptv_nice.m3u` 与 `live/m3u/live.m3u`。只添加可公开分发的链接。原始文件也会随站点公开，切勿提交凭证或私人地址。
 2. 运行 `python scripts/playlist.py`。原来的 `python live/duplicate.py` 入口仍然可用。两者均只生成 `iptv/nice.*`，不会递归改写源目录。
-3. 查看 `git diff -- iptv/`，运行测试。若要在首页展示其他已有订阅，编辑 `config/subscriptions.json` 即可。
+3. 查看 `git diff -- iptv/`，运行测试。若要在订阅中心展示其他已有订阅，编辑 `config/subscriptions.json` 即可。
 
 脚本将频道名和分组转为简体，保留原始 URL 和节目单属性。相同名称、地址和附加指令的记录保留首次出现的分组，保留同名备用线路。缺失或未分类的分组按名称补齐，组内按自然顺序排列，例如 CCTV2 在 CCTV10 之前。
 
@@ -65,11 +74,11 @@ python scripts/playlist.py /path/to/my.m3u --output /tmp/nice-test --measure-hos
 
 - 在主分支运行时，先将两份输入和两份现有订阅保存为 `backup-*` 构件，保留 30 天。之后检查生成结果，两种格式不一致、源文件异常或相对旧 M3U 线路数下降超过 20% 时停止更新。
 - 只有产生差异时，独立的写入任务才会提交 `iptv/nice.m3u` 和 `iptv/nice.txt`。需要仓库允许该任务写入 `main`，不会强制推送。若分支受保护，可将本地生成的产物与源文件一起提交审核。
-- 首页的两条自动订阅使用 GitHub Raw 的 `main` 地址。这样即使 `GITHUB_TOKEN` 的提交没有重新触发 Pages 构建，播放器也能获取新版本。其他订阅沿用 GitHub Pages 地址。
+- NiceTV 的两条自动订阅使用 GitHub Raw 的 `main` 地址。这样即使 `GITHUB_TOKEN` 的提交没有重新触发 Pages 构建，播放器也能获取新版本。其他订阅沿用 GitHub Pages 地址。
 - 本地脚本替换已有文件前会备份到 `~/.local/state/nice-tv/backups/<UTC 时间>/`。内容不变时不写入也不新增备份。
 
 恢复时先将备份解压到临时目录并比较差异。取回需要的旧版本，将两份订阅一起恢复到 `iptv/`。如果输入也有问题，请同时恢复或修正对应的 `live/m3u/` 源文件，再运行 `python scripts/playlist.py --check` 和测试，确认后提交。Git 历史也可用于找回旧版本。
 
 ## 历史数据
 
-自动检查会验证 JSON 格式、重复字段、站内配置链接、首页目录和非空常用播放列表。历史占位文件 `live/m3u/iptv_0000.m3u` 只有列表头。`live/txt/xxx/` 的四份旧文本含单独的地址或其他缺少频道名的行，保留原样。这些文件均未纳入精选或首页。第三方接口和归档二进制文件未做可用性或安全性背书。
+自动检查会验证 JSON 格式、重复字段、站内配置链接、订阅目录和非空常用播放列表。历史占位文件 `live/m3u/iptv_0000.m3u` 只有列表头。`live/txt/xxx/` 的四份旧文本含单独的地址或其他缺少频道名的行，保留原样。这些文件均未纳入精选或订阅中心。第三方接口和归档二进制文件未做可用性或安全性背书。

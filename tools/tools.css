@@ -1,0 +1,23 @@
+.modes, .bar { display: flex; gap: 15px; align-items: center }
+.modes { border-bottom: 1px solid var(--border); gap: 26px }
+.modes button { color: var(--muted); padding-bottom: 11px; font-weight: 600; border-bottom: 3px solid transparent }
+.modes [aria-pressed=true] { color: var(--deep); border-color: var(--deep) }
+.workbench { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-block: 22px }
+.workbench section { background: var(--surface); border-radius: 18px; padding: 15px 20px; border: 1px solid var(--border) }
+.bar { min-height: 44px; font-size: 14px; flex-wrap: wrap; color: var(--muted) }
+.bar label { font-size: 17px; color: var(--ink); font-weight: 650; margin-right: auto }
+.bar button:not(.primary) { color: var(--deep); font-weight: 600; padding-block: 7px }
+.bar button:not(.primary):enabled:hover { color: var(--accent) }
+textarea, select { background: var(--paper); border-radius: 10px; border: 1px solid var(--border); padding: 9px 12px }
+textarea { display: block; width: 100%; min-height: 140px; height: 330px; resize: vertical; margin: 8px 0 16px; font: 14px/1.65 ui-monospace, Menlo, Consolas, monospace }
+#run { padding: 9px 18px; margin-left: auto }
+#tip { font-size: 14px; color: var(--muted) }
+#message { overflow-wrap: anywhere }
+#message.error { color: var(--accent) }
+@media(max-width:800px) {
+  .workbench { grid-template-columns: minmax(0,1fr) }
+  .workbench section { padding: 10px 14px }
+  textarea { height: 180px }
+  .bar { gap: 10px }
+  #run { padding-inline: 13px }
+}

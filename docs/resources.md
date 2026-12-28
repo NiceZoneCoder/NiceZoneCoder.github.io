@@ -1,6 +1,6 @@
 # Nice 的电视资源收藏
 
-[返回订阅中心](https://nicezonecoder.github.io/) · [关于 Nice](https://nicezonecoder.github.io/about/)
+[返回订阅中心](https://nicezonecoder.github.io/tv/) · [关于 Nice](https://nicezonecoder.github.io/about/)
 
 以下为历史收藏，勾选标记仅代表当时的记录。外部链接可能已失效，使用前请确认来源与授权。
 

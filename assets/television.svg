@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 382 344" fill="none">
+<defs>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#ffdcaa"/><stop offset="1" stop-color="#ffefd4"/>
+    </linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#ff9a52"/><stop offset=".6" stop-color="#ff7636"/><stop offset="1" stop-color="#f66529"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#89c7c9"/><stop offset=".56" stop-color="#fce7ae"/><stop offset="1" stop-color="#ffd3a1"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#aecfc0"/><stop offset="1" stop-color="#4b9b96"/>
+    </linearGradient>
+    <path id="screen" d="M-80-45Q-78-55-68-56Q-3-65 61-56Q75-54 77-44Q85-4 78 39Q76 52 64 55Q-1 64-68 54Q-80 52-81 40Q-86-8-80-45"/>
+    <clipPath id="image"><use href="#screen"/></clipPath>
+    <path id="tree" d="M0 0-7 21-4 20-11 34-6 32-16 49-9 46-20 67-12 64-24 83-5 81-3 100H3L5 81 24 83 13 64 20 67 9 46 16 49 6 32 11 34 4 20 7 21Z"/>
+    <g id="pine">
+      <use href="#tree" fill="#235954"/><path d="m0 0-7 21 3-1-7 14 5-2-10 17 7-3-11 21 8-3-12 19 24-6z" fill="#3d7564"/>
+    </g>
+    <g id="dial" stroke="#272b27" stroke-width="2.7">
+      <ellipse rx="16" ry="16" fill="#a34d27"/>
+      <circle cx="-2" cy="-2" r="15" fill="#ffe2a9"/>
+      <circle cx="-3" cy="-3" r="11" fill="#fff0ce" stroke="#dbb784" stroke-width="1.5"/>
+      <path d="m-4-1 8-11" stroke-linecap="round" stroke-width="3.8"/>
+    </g>
+    <pattern id="mesh" width="6" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="2.5" r="1.45" fill="#352f25"/>
+    </pattern>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle r=".65" cx="2" cy="2" fill="#73412b" opacity=".3"/>
+    </pattern>
+  </defs>
+<ellipse cx="184" cy="301" rx="144" ry="12" fill="#542212" opacity=".12"/>
+<g transform="translate(-93 43) rotate(-6 270 150)">  <g stroke="#263a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M93 89q10 1 14 7 0-7 10-12m7-13q6 0 9 4 3-5 7-6m-82 48q7-2 11 3 2-6 9-7"/>
+    <path d="M266 91 196 26m75 66 65-78" stroke-width="4.3"/>
+    <circle cx="195" cy="25" r="5" fill="#ff8b43"/>
+    <circle cx="337" cy="13" r="5" fill="#ff8b43"/>
+    <path d="M239 87q26-33 56 0Z" fill="#52584b" stroke-width="3.5"/>
+  </g>
+  <g stroke="#eb642c" stroke-linecap="round" stroke-width="4.6">
+    <path d="m415 85 19-15m-9 34 26-6m-52-27 5-18"/>
+  </g>
+  <!-- Walnut feet and enamel cabinet -->
+  <g stroke="#292e29" stroke-width="3.6" stroke-linejoin="round">
+    <path d="m177 232-4 27 15 1 12-24m145 3 10 24h16l-3-28m15 1 6 17h14l1-21" fill="#895331"/>
+    <path d="m169 90 176-6q26-1 39 4l24 8q13 4 13 20v102q0 13-12 18l-25 10-195-9Z" fill="#d95321"/>
+    <path d="m168 90 184-6q34-2 58 13l-34 9Z" fill="#ffb763" stroke-width="2.7"/>
+    <path d="m402 107 16-6m-15 11v106q0 14-5 19" stroke="#ec7130" stroke-width="4"/>
+    <path d="m403 129 9-3m-9 11 9-3m-9 11 9-3m-9 11 9-3m-9 11 9-3m-9 11 9-3" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M145 109q0-19 21-19l206 2q21 0 21 23v110q0 24-21 24l-209-7q-19-1-19-20Z" fill="url(#case)"/>
+    <path d="m151 118 .3-8q0-14 16-14l201 2q17 0 18 14" stroke="#ffc383" stroke-linecap="round" stroke-width="3"/>
+    <path d="M150 190v30q0 15 14 16l209 7q14 0 14-16" stroke="#d64e21" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(248 168) skewY(1.4)">
+    <rect x="-91" y="-65" width="183" height="131" rx="22" fill="#563e31" stroke="#242b26" stroke-width="3"/>
+    <rect x="-88" y="-62" width="177" height="125" rx="20" fill="#222f2d"/>
+    <g clip-path="url(#image)">
+      <path fill="url(#sky)" d="M-90-65H90V63H-90Z"/>
+      <circle cx="24" cy="-18" r="20" fill="#ff863b"/>
+      <path d="M-80-30h36m-16-4h29m38 10h23m-4-4h20" stroke="#fff1c7" stroke-width="2.6" stroke-linecap="round"/>
+      <path fill="#85aaa0" d="m-84 2 30-25 33 14 6-5 35 21 7-5 40-26 30 33v15H-90z"/>
+      <path d="m-89-4 29 13 31-36 34 36 11-8 17 10 37-17 25 8v30H-90Z" fill="#427d78"/>
+      <path fill="#fff2cc" d="m-49-4 20-23 20 21-11-6 4 9-13-13-2 10-6-5Z"/>
+      <path fill="#235957" d="M-91-4q30-1 39 8l47 18 57-15 38-7v28H-90Z"/>
+      <path fill="url(#lake)" d="M-90 17H90v48H-90Z"/>
+      <path d="M10 20h26m-23 4h14m-7 5h15m-30 3h19m-46 1h13m29 4h8M5 41h24m-9 5h4M-2 51h14m-58-26h21m65 0h6" stroke="#ffe1a3" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#123f3d">
+        <path d="M-89 19Q-53 27-30 39l24 4-49 10 28 9v11h-67Z"/>
+        <path d="M91 17 52 30l-26 4 28 4-6 5 41 13Z"/>
+        <use href="#tree" transform="translate(-72 -21) scale(.58)"/>
+        <use href="#tree" transform="translate(-57 -6) scale(.44)"/>
+        <use href="#tree" transform="translate(-45 10) scale(.3)"/>
+        <use href="#tree" transform="translate(-33 20) scale(.2)"/>
+        <use href="#tree" transform="translate(76 -20) scale(.52)"/>
+        <use href="#tree" transform="translate(65 -9) scale(.39)"/>
+        <use href="#tree" transform="translate(55 7) scale(.23)"/>
+      </g>
+      <path d="M-90-66H-5l-86 103Z" fill="white" opacity=".12"/>
+      <rect x="-87" y="-65" width="180" height="132" fill="url(#dots)" opacity=".36"/>
+    </g>
+    <use href="#screen" stroke="#161f1e" stroke-width="3"/>
+    <path d="M-73-32q0-14 9-16l16-2" stroke="white" opacity=".7" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="m345 112 1 116" stroke="#be471c" stroke-width="2"/>
+  <use href="#dial" transform="translate(368 126)"/>
+  <use href="#dial" transform="translate(368 166) rotate(80)"/>
+  <rect x="351" y="191" width="32" height="29" rx="4" fill="url(#mesh)"/>
+  <rect x="355" y="224" width="24" height="7" rx="3.5" fill="#272e29"/>
+  <circle cx="361" cy="227.5" r="1.8" fill="#ffdf90"/>
+</g>
+</svg>
